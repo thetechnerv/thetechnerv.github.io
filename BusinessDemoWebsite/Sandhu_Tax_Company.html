@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandhu & Company, CPA | Vancouver & Surrey Chartered Professional Accountants</title>
+    <meta name="description"
+        content="Sandhu & Company, CPA — Chartered Professional Accountants servicing Greater Vancouver & Surrey since 1998. Tax, accounting, bookkeeping & payroll services.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0B1D3A;
+            --navy-light: #132B50;
+            --gold: #C9A84C;
+            --gold-light: #E4CB7A;
+            --cream: #FAF7F0;
+            --warm-white: #FDFCF9;
+            --charcoal: #2A2A2A;
+            --slate: #5A6A7A;
+            --border: rgba(11, 29, 58, 0.08);
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'Manrope', system-ui, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--charcoal);
+            background: var(--warm-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ── NAVBAR ── */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all .4s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(11, 29, 58, 0.97);
+            backdrop-filter: blur(12px);
+            padding: .6rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, .15);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .logo span {
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, .8);
+            text-decoration: none;
+            font-size: .85rem;
+            font-weight: 500;
+            letter-spacing: .04em;
+            text-transform: uppercase;
+            transition: color .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            background: var(--gold);
+            color: var(--navy);
+            padding: .6rem 1.4rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: .8rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            transition: all .3s;
+        }
+
+        .nav-cta:hover {
+            background: var(--gold-light);
+            transform: translateY(-1px);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(165deg, var(--navy) 0%, var(--navy-light) 40%, #1a3a5c 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -30%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(201, 168, 76, .12) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -20%;
+            left: -5%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(201, 168, 76, .06) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .hero-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 8rem 2rem 6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: .4rem 1.2rem;
+            border: 1px solid rgba(201, 168, 76, .4);
+            border-radius: 30px;
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 600;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            animation: fadeUp .8s ease both;
+        }
+
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.5rem, 5.5vw, 4.5rem);
+            color: #fff;
+            line-height: 1.15;
+            max-width: 750px;
+            margin-bottom: 1.5rem;
+            animation: fadeUp .8s ease .15s both;
+        }
+
+        .hero h1 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, .65);
+            max-width: 550px;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+            animation: fadeUp .8s ease .3s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeUp .8s ease .45s both;
+        }
+
+        .btn-primary {
+            background: var(--gold);
+            color: var(--navy);
+            padding: .9rem 2rem;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: .85rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            transition: all .3s;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--gold-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 168, 76, .3);
+        }
+
+        .btn-outline {
+            border: 1px solid rgba(255, 255, 255, .3);
+            color: #fff;
+            padding: .9rem 2rem;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: .85rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: .06em;
+            transition: all .3s;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255, 255, 255, .1);
+            animation: fadeUp .8s ease .6s both;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-num {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            color: var(--gold);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: .8rem;
+            color: rgba(255, 255, 255, .5);
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            font-weight: 500;
+        }
+
+        /* ── SECTIONS ── */
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            display: inline-block;
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 700;
+            letter-spacing: .15em;
+            text-transform: uppercase;
+            margin-bottom: .75rem;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--navy);
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: var(--slate);
+            font-size: 1.05rem;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* ── VALUES ── */
+        .values-section {
+            background: var(--cream);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .value-card {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            transition: all .4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .value-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gold);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform .4s ease;
+        }
+
+        .value-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .06);
+        }
+
+        .value-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .value-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(201, 168, 76, .1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .value-card h3 {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            color: var(--navy);
+            margin-bottom: .75rem;
+        }
+
+        .value-card p {
+            color: var(--slate);
+            font-size: .92rem;
+            line-height: 1.7;
+        }
+
+        /* ── ABOUT ── */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            border-radius: 12px;
+            aspect-ratio: 4/3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 30h60M30 0v60' stroke='rgba(201,168,76,0.08)' stroke-width='1'/%3E%3C/svg%3E");
+        }
+
+        .about-image-text {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .about-image-text .big-year {
+            font-family: var(--font-display);
+            font-size: 5rem;
+            color: var(--gold);
+            display: block;
+            line-height: 1;
+        }
+
+        .about-image-text span:last-child {
+            color: rgba(255, 255, 255, .6);
+            font-size: .85rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            margin-top: .5rem;
+            display: block;
+        }
+
+        .about-text h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--navy);
+            margin: 1.5rem 0 1rem;
+        }
+
+        .about-text p {
+            color: var(--slate);
+            font-size: .95rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-text ul {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .about-text li {
+            padding: .5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--slate);
+            font-size: .92rem;
+        }
+
+        .about-text li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: .95rem;
+            width: 8px;
+            height: 2px;
+            background: var(--gold);
+        }
+
+        /* ── SERVICES ── */
+        .services-section {
+            background: var(--navy);
+            color: #fff;
+        }
+
+        .services-section .section-title {
+            color: #fff;
+        }
+
+        .services-section .section-desc {
+            color: rgba(255, 255, 255, .5);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            border-radius: 8px;
+            padding: 2rem 1.5rem;
+            transition: all .4s;
+        }
+
+        .service-card:hover {
+            background: rgba(255, 255, 255, .08);
+            border-color: rgba(201, 168, 76, .3);
+            transform: translateY(-3px);
+        }
+
+        .service-card i {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .service-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            margin-bottom: .6rem;
+        }
+
+        .service-card p {
+            color: rgba(255, 255, 255, .5);
+            font-size: .85rem;
+            line-height: 1.7;
+        }
+
+        /* ── CEO ── */
+        .ceo-section {
+            background: var(--cream);
+        }
+
+        .ceo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.4fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .ceo-portrait {
+            background: linear-gradient(135deg, var(--navy), #1a3a5c);
+            border-radius: 12px;
+            aspect-ratio: 3/4;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ceo-portrait::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 30%, rgba(201, 168, 76, .15), transparent 60%);
+        }
+
+        .ceo-portrait .initials {
+            font-family: var(--font-display);
+            font-size: 8rem;
+            color: rgba(201, 168, 76, .12);
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .ceo-portrait .ceo-name-overlay {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .ceo-portrait .ceo-name-overlay h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: #fff;
+        }
+
+        .ceo-portrait .ceo-name-overlay span {
+            color: var(--gold);
+            font-size: .8rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+        }
+
+        .ceo-text h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 1rem;
+        }
+
+        .ceo-text p {
+            color: var(--slate);
+            font-size: .95rem;
+            line-height: 1.8;
+            margin-bottom: 1.25rem;
+        }
+
+        .ceo-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .ceo-highlight {
+            padding: 1rem;
+            background: #fff;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .ceo-highlight strong {
+            display: block;
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            color: var(--gold);
+            margin-bottom: .25rem;
+        }
+
+        .ceo-highlight span {
+            font-size: .88rem;
+            color: var(--charcoal);
+        }
+
+        /* ── TESTIMONIALS ── */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 2.5rem 2rem;
+            position: relative;
+            border: 1px solid var(--border);
+        }
+
+        .testimonial::before {
+            content: '\201C';
+            font-family: var(--font-display);
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: .3;
+            position: absolute;
+            top: .5rem;
+            left: 1.5rem;
+            line-height: 1;
+        }
+
+        .testimonial p {
+            font-size: .95rem;
+            color: var(--charcoal);
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: .75rem;
+        }
+
+        .testimonial-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--navy);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: .75rem;
+            font-weight: 700;
+        }
+
+        .testimonial-name strong {
+            display: block;
+            font-size: .85rem;
+            color: var(--navy);
+        }
+
+        .testimonial-name span {
+            font-size: .75rem;
+            color: var(--slate);
+        }
+
+        /* ── CTA BANNER ── */
+        .cta-section {
+            background: linear-gradient(135deg, var(--navy), var(--navy-light));
+            padding: 5rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(201, 168, 76, .1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: #fff;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .cta-section h2 em {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, .6);
+            font-size: 1.05rem;
+            max-width: 550px;
+            margin: 0 auto 2rem;
+            position: relative;
+        }
+
+        .cta-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        /* ── CONTACT ── */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .office-card {
+            background: var(--cream);
+            border-radius: 8px;
+            padding: 2rem;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+        }
+
+        .office-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--navy);
+            margin-bottom: .75rem;
+        }
+
+        .office-card p {
+            color: var(--slate);
+            font-size: .9rem;
+            margin-bottom: .3rem;
+        }
+
+        .office-card .badge {
+            display: inline-block;
+            background: rgba(201, 168, 76, .12);
+            color: var(--gold);
+            font-size: .7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            padding: .2rem .6rem;
+            border-radius: 3px;
+            margin-top: .5rem;
+        }
+
+        .contact-details h3 {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .contact-item i {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-top: .25rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .contact-item a {
+            color: var(--charcoal);
+            text-decoration: none;
+            transition: color .3s;
+        }
+
+        .contact-item a:hover {
+            color: var(--gold);
+        }
+
+        .social-links {
+            display: flex;
+            gap: .75rem;
+            margin-top: 2rem;
+        }
+
+        .social-links a {
+            width: 42px;
+            height: 42px;
+            border-radius: 8px;
+            background: var(--cream);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+            font-size: .9rem;
+            text-decoration: none;
+            transition: all .3s;
+        }
+
+        .social-links a:hover {
+            background: var(--gold);
+            color: var(--navy);
+            border-color: var(--gold);
+            transform: translateY(-2px);
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--navy);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        footer p {
+            color: rgba(255, 255, 255, .35);
+            font-size: .8rem;
+        }
+
+        footer a {
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        /* ── ANIMATIONS ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .7s ease, transform .7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:900px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .about-grid,
+            .ceo-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .hero-stats {
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .ceo-portrait {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+
+        @media(max-width:600px) {
+            .section {
+                padding: 4rem 1.25rem;
+            }
+
+            .hero-inner {
+                padding: 7rem 1.25rem 4rem;
+            }
+
+            .ceo-highlights {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ════ NAVBAR ════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">Sandhu <span>&</span> Co.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#ceo">Leadership</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="tel:6043227576" class="nav-cta">Call 604-322-7576</a>
+            <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')"
+                aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- ════ HERO ════ -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">Chartered Professional Accountants</div>
+            <h1>Your Growth Is <em>Our Growth</em></h1>
+            <p class="hero-sub">Vancouver &amp; Surrey's trusted accounting firm since 1998 — delivering personalized
+                tax, accounting, and business advisory services that help you keep more of what you earn.</p>
+            <div class="hero-actions">
+                <a href="#contact" class="btn-primary"><i class="fa-solid fa-calendar-check"></i> Free Consultation</a>
+                <a href="#services" class="btn-outline">Our Services</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><span class="stat-num">25+</span><span class="stat-label">Years of Experience</span>
+                </div>
+                <div class="stat"><span class="stat-num">2</span><span class="stat-label">Office Locations</span></div>
+                <div class="stat"><span class="stat-num">1998</span><span class="stat-label">Established</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ VALUES ════ -->
+    <section class="section values-section">
+        <div class="container">
+            <div class="section-label">Why Sandhu & Company</div>
+            <h2 class="section-title">Built on Trust,<br>Driven by Results</h2>
+            <p class="section-desc">We pay attention to our clients' accounting needs and meet their financial
+                expectations through sound advice and personal attention.</p>
+            <div class="values-grid">
+                <div class="value-card reveal">
+                    <div class="value-icon"><i class="fa-solid fa-handshake"></i></div>
+                    <h3>Friendly</h3>
+                    <p>We believe in building lasting relationships. Our approachable team makes every interaction feel
+                        personal, not transactional.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="value-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h3>Efficient</h3>
+                    <p>Quick appointments, streamlined processes, and responsive communication — because your time is
+                        valuable to us.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="value-icon"><i class="fa-solid fa-award"></i></div>
+                    <h3>Professional</h3>
+                    <p>Committed to the highest level of integrity, quality, and professionalism — backed by decades of
+                        education and expertise.</p>
+                </div>
+                <div class="value-card reveal">
+                    <div class="value-icon"><i class="fa-solid fa-user-check"></i></div>
+                    <h3>Personalized</h3>
+                    <p>Why get lost in the shuffle at a large firm? We offer customized services tailored to your unique
+                        business needs and goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ ABOUT ════ -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image reveal">
+                    <div class="about-image-text">
+                        <span class="big-year">1998</span>
+                        <span>Proudly Serving Greater Vancouver</span>
+                    </div>
+                </div>
+                <div class="about-text reveal">
+                    <div class="section-label">About Our Firm</div>
+                    <h2 class="section-title">A CPA Firm Focused on Small Business Success</h2>
+                    <p>Sandhu & Company, CPA was established in 1998 to provide full-service accounting and taxation
+                        services to local businesses. Our practice is focused on the needs of small business
+                        corporations and owner-manager businesses.</p>
+                    <p>We are a progressively growing firm — our reputation is built on referrals from satisfied clients
+                        who trust us with their financial futures.</p>
+                    <h3>Our Mission</h3>
+                    <ul>
+                        <li>We provide superior personalized tax, accounting and consulting services to help clients
+                            achieve their financial goals.</li>
+                        <li>We take time to understand our client's business and accounting needs using our knowledge
+                            and experience.</li>
+                        <li>We strive to bring our client's financial success to a higher level — your growth is our
+                            growth.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ SERVICES ════ -->
+    <section class="section services-section" id="services">
+        <div class="container">
+            <div class="section-label" style="color:var(--gold)">What We Offer</div>
+            <h2 class="section-title">Comprehensive Accounting &amp; Tax Services</h2>
+            <p class="section-desc">Let our Vancouver CPA's experience be your guide. Client-focused, results-driven
+                solutions for every stage of your business.</p>
+            <div class="services-grid">
+                <div class="service-card reveal"><i class="fa-solid fa-file-invoice-dollar"></i>
+                    <h4>Tax Preparation</h4>
+                    <p>Corporate and personal tax preparation across Vancouver and Surrey with expert planning
+                        strategies.</p>
+                </div>
+                <div class="service-card reveal"><i class="fa-solid fa-chart-line"></i>
+                    <h4>Tax Planning</h4>
+                    <p>Proactive strategies to minimize your tax burden and maximize your financial position legally.
+                    </p>
+                </div>
+                <div class="service-card reveal"><i class="fa-solid fa-calculator"></i>
+                    <h4>Accounting</h4>
+                    <p>Full-service accounting including financial statements, review engagements, and audit
+                        engagements.</p>
+                </div>
+                <div class="service-card reveal"><i class="fa-solid fa-book-open"></i>
+                    <h4>Bookkeeping</h4>
+                    <p>Reliable bookkeeping services so you can focus on the most valuable job — growing your business.
+                    </p>
+                </div>
+                <div class="service-card reveal"><i class="fa-solid fa-money-check-alt"></i>
+                    <h4>Payroll Services</h4>
+                    <p>Accurate and timely payroll processing, remittances, and year-end T4 preparation.</p>
+                </div>
+                <div class="service-card reveal"><i class="fa-solid fa-briefcase"></i>
+                    <h4>Business Plans</h4>
+                    <p>Professional business plans to support financing applications and strategic growth.</p>
+                </div>
+                <div class="service-card reveal"><i class="fa-solid fa-shield-halved"></i>
+                    <h4>Voluntary Disclosure</h4>
+                    <p>Expert guidance through the CRA voluntary disclosure program to resolve previous filing issues.
+                    </p>
+                </div>
+                <div class="service-card reveal"><i class="fa-solid fa-comments-dollar"></i>
+                    <h4>Free Consultation</h4>
+                    <p>New business? We offer a free initial consultation and tax planning session to get you started
+                        right.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ CEO ════ -->
+    <section class="section ceo-section" id="ceo">
+        <div class="container">
+            <div class="ceo-grid">
+                <div class="ceo-portrait reveal">
+                    <div class="initials">SS</div>
+                    <div class="ceo-name-overlay">
+                        <h3>Sarb Sandhu</h3>
+                        <span>CPA &bull; Founder &amp; CEO</span>
+                    </div>
+                </div>
+                <div class="ceo-text reveal">
+                    <div class="section-label">Meet the CEO</div>
+                    <h2 class="section-title">Sarb Sandhu, CPA</h2>
+                    <p>Sarb Sandhu received his professional designation in 1996 and has over twenty years of experience
+                        in tax and accounting. In addition to individual and business taxation, he specializes in small
+                        business accounting, health and medical practices, tax services for foreign individuals and
+                        entities, and not-for-profit organizations.</p>
+                    <p>Sarb has significant experience negotiating with the CRA and has appeared before the Tax Court on
+                        several occasions. He has authored numerous newspaper articles on taxation and presented
+                        seminars to various professional groups.</p>
+                    <div class="ceo-highlights">
+                        <div class="ceo-highlight"><strong>Designation</strong><span>CPA since 1996</span></div>
+                        <div class="ceo-highlight"><strong>Experience</strong><span>25+ years in tax &amp;
+                                accounting</span></div>
+                        <div class="ceo-highlight"><strong>CRA Expertise</strong><span>Tax Court representation</span>
+                        </div>
+                        <div class="ceo-highlight"><strong>Thought Leader</strong><span>Published tax author &amp;
+                                speaker</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ TESTIMONIALS ════ -->
+    <section class="section" id="testimonials">
+        <div class="container">
+            <div class="section-label">Client Testimonials</div>
+            <h2 class="section-title">Trusted by Local Businesses</h2>
+            <p class="section-desc">Our reputation is built on word-of-mouth referrals from clients who trust us with
+                what matters most.</p>
+            <div class="testimonials-grid">
+                <div class="testimonial reveal">
+                    <p>Thank you in helping me grow my business from a one man operation to now staff of five. Your
+                        accounting and tax expertise in the earlier years really helped especially when my budget was
+                        limited.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">QA</div>
+                        <div class="testimonial-name"><strong>Quis Alam</strong><span>Technoterm Integrated Services
+                                Ltd.</span></div>
+                    </div>
+                </div>
+                <div class="testimonial reveal">
+                    <p>Thanks for all your information and help today. No one expects an intelligent, philosophical
+                        discussion about the rise and fall of Empires from their accountant. It was quite interesting. I
+                        hope we continue to do business together.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">BG</div>
+                        <div class="testimonial-name"><strong>Brad Gadke</strong><span>Bradke Renovation Ltd.</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial reveal">
+                    <p>Sandhu and Company was very informed about taxes and very easy going to talk to. He spent time
+                        answering my questions. I would recommend Sandhu and Company to all my business associates.</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">JS</div>
+                        <div class="testimonial-name"><strong>James S</strong><span>Renov8 The West Contracting
+                                Ltd.</span></div>
+                    </div>
+                </div>
+                <div class="testimonial reveal">
+                    <p>I was thrilled with their efficiency, professionalism and friendly services. I felt I was well
+                        looked after and properly advised. Thanks for the excellent services!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div class="testimonial-name"><strong>M Roberts</strong><span>Design For Print Co.</span></div>
+                    </div>
+                </div>
+                <!-- add two more DIFFERENT /new dummy testimonials -->
+                <div class="testimonial reveal">
+                    <p>I was thrilled with their efficiency, professionalism and friendly services. I felt I was well
+                        looked after and properly advised. Thanks for the excellent services!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div class="testimonial-name"><strong>M Roberts</strong><span>Design For Print Co.</span></div>
+                    </div>
+                </div>
+                <div class="testimonial reveal">
+                    <p>I was thrilled with their efficiency, professionalism and friendly services. I felt I was well
+                        looked after and properly advised. Thanks for the excellent services!</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">MR</div>
+                        <div class="testimonial-name"><strong>M Roberts</strong><span>Design For Print Co.</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ CTA ════ -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Have You Started a <em>New Business?</em></h2>
+            <p>We're offering a free tax planning session. Let our experienced team set you up for success from day one.
+            </p>
+            <div class="cta-actions">
+                <a href="tel:6043227576" class="btn-primary"><i class="fa-solid fa-phone"></i> Call 604-322-7576</a>
+                <a href="mailto:info@sandhutax.com" class="btn-outline">Email Us</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ CONTACT ════ -->
+    <section class="section" id="contact">
+        <div class="container">
+            <div class="section-label">Get In Touch</div>
+            <h2 class="section-title">Our Offices</h2>
+            <p class="section-desc">Two convenient locations across Greater Vancouver to serve you better.</p>
+            <div class="contact-grid">
+                <div>
+                    <div class="office-card reveal">
+                        <h4><i class="fa-solid fa-building" style="color:var(--gold);margin-right:.5rem"></i> Vancouver
+                            Office</h4>
+                        <p>101, 2529 Kingsway</p>
+                        <p>Vancouver, BC V5R 5H3</p>
+                    </div>
+                    <div class="office-card reveal">
+                        <h4><i class="fa-solid fa-building" style="color:var(--gold);margin-right:.5rem"></i> Surrey
+                            Office</h4>
+                        <p>13679 58 Avenue</p>
+                        <p>Surrey, BC V5X 3H9</p>
+                        <span class="badge">By Appointment Only</span>
+                    </div>
+                </div>
+                <div class="contact-details reveal">
+                    <h3>Contact Information</h3>
+                    <div class="contact-item"><i class="fa-solid fa-phone"></i>
+                        <div><strong>604-322-7576</strong></div>
+                    </div>
+                    <div class="contact-item"><i class="fa-solid fa-envelope"></i>
+                        <div><a href="mailto:info@sandhutax.com">info@sandhutax.com</a></div>
+                    </div>
+                    <div class="contact-item"><i class="fa-solid fa-globe"></i>
+                        <div><a href="https://www.sandhutax.com" target="_blank">www.sandhutax.com</a></div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/sandhutaxaccounting" target="_blank" aria-label="Facebook"><i
+                                class="fa-brands fa-facebook-f"></i></a>
+                        <a href="https://twitter.com/sandhu_tax" target="_blank" aria-label="Twitter"><i
+                                class="fa-brands fa-twitter"></i></a>
+                        <a href="https://www.yelp.ca/biz/sandhu-and-company-cpa-vancouver-3" target="_blank"
+                            aria-label="Yelp"><i class="fa-brands fa-yelp"></i></a>
+                        <a href="https://ca.linkedin.com/company/sandhu-&-company-cga" target="_blank"
+                            aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════ FOOTER ════ -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Sandhu &amp; Company, CPA. All rights reserved. Chartered Professional Accountants —
+                Vancouver &amp; Surrey, BC.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+        });
+        // Reveal on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
